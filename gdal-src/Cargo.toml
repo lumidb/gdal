@@ -49,6 +49,7 @@ include = [
 
 [dependencies]
 link-cplusplus = "1.0"
+zstd-sys = { version = "2.0", default-features = false, optional = true }
 proj-sys = { version = "0.27.0", features = ["bundled_proj"] }
 libsqlite3-sys = { version = ">=0.28.0,<0.37", features = [
     "bundled",
@@ -72,6 +73,7 @@ cmake = "0.1.58"
 
 [features]
 default = []
+zstd = ["dep:zstd-sys"]
 # force not building this crate
 nobuild = ["proj-sys/nobuild"]
 

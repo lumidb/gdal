@@ -88,7 +88,21 @@ fn main() {
         .define("PROJ_INCLUDE_DIR", print_path(&proj_include))
         .define("PROJ_LIBRARY", print_path(&proj_library))
         .define("ACCEPT_MISSING_LINUX_FS_HEADER", "ON");
-    // enable the gpkg driver
+    if cfg!(feature = "zstd") {
+        let zstd_root = PathBuf::from(std::env::var("DEP_ZSTD_ROOT").expect("set by zstd-sys"));
+        let zstd_library = if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
+            zstd_root.join("zstd.lib")
+        } else {
+            zstd_root.join("libzstd.a")
+        };
+        config
+            .define("GDAL_USE_ZSTD", "ON")
+            .define("GDAL_CHECK_PACKAGE_ZSTD_NAMES", "")
+            .define("ZSTD_INCLUDE_DIR", print_path(&zstd_root.join("include")))
+            .define("ZSTD_LIBRARY", print_path(&zstd_library));
+    } else {
+        config.define("GDAL_USE_ZSTD", "OFF");
+    }
 
     // simple drivers without external dependencies
     handle_ogr_driver!(config, "driver_avc");

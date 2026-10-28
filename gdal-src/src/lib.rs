@@ -11,5 +11,8 @@ extern crate netcdf_sys;
 #[cfg(feature = "driver_pg")]
 extern crate pq_src;
 
+#[cfg(feature = "zstd")]
+extern crate zstd_sys;
+
 extern crate link_cplusplus;
 extern crate proj_sys;
