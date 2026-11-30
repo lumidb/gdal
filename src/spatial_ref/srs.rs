@@ -495,6 +495,21 @@ impl SpatialRef {
         Ok(())
     }
 
+    /// Remove the vertical part of a compound CRS, leaving its horizontal CRS. A CRS without a
+    /// vertical part is left unchanged.
+    ///
+    /// See: [`OSRStripVertical`](https://gdal.org/en/stable/api/ogr_srs_api.html#_CPPv416OSRStripVertical20OGRSpatialReferenceH)
+    pub fn strip_vertical(&mut self) -> Result<()> {
+        let rv = unsafe { gdal_sys::OSRStripVertical(self.0) };
+        if rv != OGRErr::OGRERR_NONE {
+            return Err(GdalError::OgrError {
+                err: rv,
+                method_name: "OSRStripVertical",
+            });
+        }
+        Ok(())
+    }
+
     /// Fetch a projection parameter value.
     ///
     /// Returns:
